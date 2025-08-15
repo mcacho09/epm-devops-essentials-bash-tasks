@@ -1,5 +1,4 @@
 #!/bin/bash
-<<<<<<< HEAD
 #file name variable
 INPUT_FILE=$0
 
@@ -22,9 +21,4 @@ while read -r col1, col2, col3,col4,col5; do
     fi 
     #write in the new file
     echo "$col1,$col2,${col3Tmp[@]^}],${col4Tmp[@]^}],$email," >> accounts_new.csv  
-
 done < "$INPUT_FILE"
-=======
-
-echo "Hello World!"
->>>>>>> 70e52e72961ae1704da015ed690c99b8e2037a33
