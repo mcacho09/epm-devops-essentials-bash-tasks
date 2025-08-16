@@ -1,24 +1,47 @@
 #!/bin/bash
-#file name variable
-INPUT_FILE=$0
-
-rm accounts_new.csv
+echo "Starting..."
+#assigning the given file, new file variable name, domain, and checking the file
+csv_file="$1"
+new_file="accounts_new.csv"
+echo > $new_file
 domain="@abc.com"
-while read -r col1, col2, col3,col4,col5; do
-    
-    #preparing the variables to Title format
-    col3Tmp=( $col3 )
-    col4Tmp=( $col4 )
+if [[ ! -r "$csv_file" ]]; then
+    echo "Error: File '$1' is not readable."
+    exit 1
+fi
 
-    #control variable for similar names
-    ocurrences=0
-    ocurrences=grep -o "${str,,}" $0 | wc -l
-    # if more than one occurrence , then add column 2 to the email
-    if [ ocurrences -gt 1]
-       email="${$col3:0:4,}${col4,,}${col2}${domain}"
-    else   
-       email="${$col3:0:4,}${col4,,}${domain}"
-    fi 
-    #write in the new file
-    echo "$col1,$col2,${col3Tmp[@]^}],${col4Tmp[@]^}],$email," >> accounts_new.csv  
-done < "$INPUT_FILE"
+#control variable for header
+header_control=0
+while IFS=',' read -r id location_id name title email department; do
+if [ $header_control -eq 0 ]; then
+#for header only
+    echo "$id, $location_id, $name, $title,  $email, $department" >> $new_file
+    header_control=2
+else 
+    if [ $header_control -eq 2 ] && [[ -n "$id" ]]; then    
+    #for records only, taking the first char from the name , taking the last name for the email,  converting name to lowercase for search 
+        nameTmp=( ${name:0:1} )
+        last_name=$(echo "$name" | cut -d' ' -f2 )
+        lowcname="${name,,}"  
+        #to search the name for ocurrences
+        ocurrences=$(grep -o -i -w "$lowcname" "$csv_file" | wc -l)        
+       
+        # if more than one occurrence , then add column 2 to the email
+        if [ $ocurrences -gt 1 ]; then   
+        #if more than one found .. add the location_id to the email address         
+            emailtmp="${nameTmp,,}${last_name,,}${location_id}${domain}"                                
+        else               
+            emailtmp="${nameTmp,,}${last_name,,}${domain}"  
+            emailocurrences=$(grep -o -i -w "$emailtmp" "$new_file" | wc -l) 
+            #checking if the email exists add the location_id to the email address
+            if [ $emailocurrences -ge 1 ]; then               
+               emailtmp="${nameTmp,,}${last_name,,}${location_id}${domain}"
+            fi      
+        fi 
+        #wrie the record in the new file
+        echo "$id,$location_id,${name[@]^},${title[@]^},$emailtmp, ${department[@]^}" >> $new_file
+    fi  
+    header_control=2
+fi    
+done < "$csv_file"
+echo "Completed..."
