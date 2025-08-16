@@ -19,6 +19,7 @@ if [ $header_control -eq 0 ]; then
        echo "$id,$location_id,$name,$title,$email,$department" > $new_file
     else
        rm $new_file
+       echo "$id,$location_id,$name,$title,$email,$department" > $new_file
     fi
     header_control=2
 else 
@@ -51,7 +52,7 @@ else
         upcdepartment=$(echo "$department" | sed -r 's/\<./\U&/g')
         #upcname="${name[@]^}"
         #$(echo "$name" |sed -E 's/(_|-)([a-zA-Z])/\U\2/g')        
-        echo "$id,$location_id,$upcname,${upctitle[@]^},$emailtmp, ${upcdepartment[@]^}" >> $new_file
+        echo "$id,$location_id,$upcname,$upctitle,$emailtmp,$upcdepartment" >> $new_file
     fi  
     header_control=2
 fi    
