@@ -47,3 +47,4 @@ email based on the rules above.\
 9,7,Bart Charlow,Executive Director,bcharlow7@abc.com,
 ```
 >>>>>>> 70e52e72961ae1704da015ed690c99b8e2037a33
+# epm-devops-essentials-bash-tasks
