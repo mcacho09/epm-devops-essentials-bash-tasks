@@ -48,3 +48,4 @@ email based on the rules above.\
 ```
 >>>>>>> 70e52e72961ae1704da015ed690c99b8e2037a33
 # epm-devops-essentials-bash-tasks
+# epm-devops-essentials-bash-tasks
